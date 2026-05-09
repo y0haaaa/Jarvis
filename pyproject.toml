@@ -1,0 +1,16 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faster-whisper",
+    "playsound",
+    "pvporcupine",
+    "pyaudio",
+    "pymorphy2",
+    "python-levenshtein",
+    "silero",
+    "webrtcvad",
+]

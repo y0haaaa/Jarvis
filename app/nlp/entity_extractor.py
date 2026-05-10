@@ -1,30 +1,33 @@
 # app/nlp/entity_extractor.py
+
 from app.intents.models import Intent
+
+from app.nlp.entities.weather import WeatherEntityExtractor
+from app.nlp.entities.search import SearchEntityExtractor
+from app.nlp.entities.open_app import OpenAppEntityExtractor
+from app.nlp.entities.gesture import GestureEntityExtractor
+from app.nlp.entities.timer import TimerEntityExtractor
 
 class EntityExtractor:
 
+    def __init__(self):
+
+        self.registry = {
+            "weather": WeatherEntityExtractor(),
+            "search_images": SearchEntityExtractor(),
+            "open_app": OpenAppEntityExtractor(),
+            "gesture": GestureEntityExtractor(),
+            "timer": TimerEntityExtractor(),
+        }
+
     def extract(self, intent: Intent, text: str) -> dict:
 
-        entities = {}
-        text = text.lower()
-
-        # TIME
-        if intent.name == "time":
+        if not intent or not intent.name:
             return {}
 
-        # WEATHER
-        if intent.name == "weather":
-            cleaned = text.replace("какая", "").replace("погода", "").strip()
-            entities["location"] = cleaned or "current"
+        extractor = self.registry.get(intent.name)
 
-        # SEARCH IMAGES
-        elif intent.name == "search_images":
-            cleaned = text.replace("найди", "").replace("картинки", "").strip()
-            entities["query"] = cleaned
+        if not extractor:
+            return {}
 
-        # OPEN APP
-        elif intent.name == "open_app":
-            cleaned = text.replace("открой", "").strip()
-            entities["app"] = cleaned
-
-        return entities
+        return extractor.extract(intent, text)

@@ -16,7 +16,7 @@ from app.nlp.entity_extractor import EntityExtractor
 
 # ROUTING
 from app.router.router import IntentRouter
-from app.skills import load_skills
+from app.skills.loader import load_skills
 
 # TTS + CORE
 from app.tts.service import TTSService
@@ -105,8 +105,8 @@ class JarvisApp:
         self.tts.goodbye()
 
         self.wakeword.stop()
-        self.recorder.stop()
         self.tts.stop()
+        self.recorder.stop()
 
         self.running = False
 

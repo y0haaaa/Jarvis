@@ -1,19 +1,28 @@
+from app.skills.response import SkillResponse
+
+
 class IntentRouter:
 
-    def __init__(self, skills):
+    def __init__(self, skills: dict):
+
         self.skills = skills
 
     def route(self, intent):
 
         if not intent.name:
-            return "Не понял команду"
+
+            return SkillResponse(
+                text="Не понял команду",
+                success=False
+            )
 
         skill = self.skills.get(intent.name)
 
         if not skill:
-            return "Нет такого навыка"
 
-        if intent.confidence < 0.4:
-            return "Я не уверен что ты это имел в виду"
+            return SkillResponse(
+                text="Навык не найден",
+                success=False
+            )
 
         return skill.execute(intent)
